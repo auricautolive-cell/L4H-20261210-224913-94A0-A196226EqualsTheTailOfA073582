@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-224913-94A0-A196226EqualsTheTailOfA073582",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A$ and $B$ be the sets of terms of OEIS A196226 and A073582, respectively. Does A196226 equal A073582 with its first term omitted? Since both sequences list their terms in increasing order, the conjecture is\n$$\\forall m\\in\\mathbb{Z}_{>0},\\qquad \\bigl(m\\in A\\iff(m\\in B\\land \\exists k\\in B,\\ k<m)\\bigr).$$",
+          "title": "Layman's OEIS A196226 conjecture on the tail of A073582",
+          "value": "The conjecture compares a sequence defined by a divisor-sum remainder with a sequence defined by the least factorial divisible by a given integer. It asks whether the two conditions select the same terms after the first term of A073582 is removed."
+        },
+        "zh": {
+          "statement": "设 $A$ 和 $B$ 分别为 OEIS A196226 和 A073582 的项组成的集合。A196226 是否等于去掉首项后的 A073582？两个数列均按递增顺序列出各项，所以猜想可写为\n$$\\forall m\\in\\mathbb{Z}_{>0},\\qquad \\bigl(m\\in A\\iff(m\\in B\\land \\exists k\\in B,\\ k<m)\\bigr).$$",
+          "title": "莱曼关于 OEIS A196226 等于 A073582 去首项所得数列的猜想",
+          "value": "猜想比较两个数列。一个由因数和的余数定义，另一个由给定整数所整除的最小阶乘定义。它问去掉 A073582 的首项以后，两种条件是否选出相同的项。"
+        }
+      },
+      "source": {
+        "authors": [
+          "John W. Layman"
+        ],
+        "locator": "OEIS A196226, first paragraph of the Comments, in the sentence comparing the sequence with A073582.",
+        "path": "README.md",
+        "prior_credit": "John W. Layman proposed the sequence comparison. R. J. Mathar later listed additional terms of A196226, including 690.",
+        "revision": "8bd59182fb36438bc231841a02b5d5a29fe04b55",
+        "sha256": "b5fd67088cb9798f34bbba30980580a189175968bd83d8189779dbba8482930c"
+      },
+      "state": "preparing",
+      "target_digest": "35781b328fdc3f50e12f4b84bdf877c7d72556af7effb2752980825274507152"
+    }
+  }
 }
