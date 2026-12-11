@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The guard excludes zero, where the remainder and divisibility interpretations would fall outside the entry. Odd positives remain in the quantifier.",
+      "clause": "positive-integer-domain",
+      "conclusion": "For each positive m the result is a membership equivalence between the two specified collections.",
+      "definitions": "Lean uses natural numbers and the strict positivity guard to represent the positive integers in the displayed formula.",
+      "dependencies": "Natural-number order from Mathlib supplies the domain guard. The source comparison introduces no parameters requiring additional assumptions.",
+      "hypotheses": "Positivity restricts the domain of the assertion. Evenness is part of the two membership definitions and is considered inside the equivalence.",
+      "nonvacuity": "The domain contains both members and nonmembers of the sequences. In particular ten is a positive integer present in both collections.",
+      "quantifiers": "The conjecture checks every positive integer m for membership on both sides, with no size threshold.",
+      "scope_and_credit": "This domain belongs to the first comparison in Layman’s opening Comments paragraph, read with the positive-integer sequence definitions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For m equal to one the sum contains the single divisor one. For prime and composite m the same definition applies.",
+      "clause": "positive-divisor-sum",
+      "conclusion": "The sum appears as the dividend whose least nonnegative remainder determines the A196226 membership condition.",
+      "definitions": "Mathlib sigma at exponent one sums the first powers of the positive divisors, which is the usual sum of divisors.",
+      "dependencies": "The arithmetic function sigma comes from Mathlib and is applied to exponent one and to the bound integer m.",
+      "hypotheses": "The ambient guard makes m positive. The finite divisor sum needs no assumption of primality, squarefreeness or evenness.",
+      "nonvacuity": "For ten the divisors one, two, five and ten give a sum of eighteen, as required by the A196226 rule.",
+      "quantifiers": "For each positive m the sum ranges once over every positive divisor of m, including one and m.",
+      "scope_and_credit": "The A196226 title states the usual divisor sum and the Maple code calls the corresponding sigma function before reducing it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Small moduli obey the same equality, even when three plus half of m is at least m. In those cases membership fails.",
+      "clause": "a196226-membership",
+      "conclusion": "The canonical remainder must equal three plus half of m. The equality compares the remainder itself to that value.",
+      "definitions": "The remainder is the canonical natural-number remainder. Divisibility by two makes the Lean quotient by two equal to the exact mathematical half.",
+      "dependencies": "This predicate uses Mathlib sigma and natural-number divisibility, division and remainder, with positivity supplied by the outer guard.",
+      "hypotheses": "The displayed source equality entails evenness because the remainder and three are integers. The Lean conjunct explicitly enforces this requirement.",
+      "nonvacuity": "Ten has remainder eight, which equals three plus its half. The published data list ten as an A196226 term.",
+      "quantifiers": "For every positive m the left side of the target tests membership using the divisor sum and the modulus m.",
+      "scope_and_credit": "The rule is the entry-title definition used by John W. Layman and is reflected in the Maple equality with modp.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero index is outside the stipulated positive-index convention. If the half is one, the smaller positive index range is empty.",
+      "clause": "kempner-positive-minimum",
+      "conclusion": "The factorial at the specified half is divisible by n, and each factorial indexed by a smaller positive integer fails the divisibility test.",
+      "definitions": "The leading factorial divisibility condition and the exclusion of all smaller positive indices together express the Kempner minimum.",
+      "dependencies": "The predicate uses Mathlib natural-number factorial and divisibility. For positive n some qualifying factorial exists, since n divides its own factorial.",
+      "hypotheses": "Positivity and evenness of n make half of n a positive integer at which the factorial condition can attain the minimum.",
+      "nonvacuity": "For six, three factorial is divisible by six and the factorials at one and two are not divisible by six.",
+      "quantifiers": "For each positive even n, the smaller-index test ranges over all natural numbers j strictly above zero and strictly below half of n.",
+      "scope_and_credit": "The A073582 link in Layman’s comment identifies the Kempner function A002034. The manuscript expands its least-positive-index definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero and odd values are excluded. The positive even candidates two and four fail because their respective halves are below their Kempner indices.",
+      "clause": "a073582-membership",
+      "conclusion": "Membership holds precisely when the half of a positive even n is the least positive factorial index at which n divides the factorial.",
+      "definitions": "The A073582 definition equates the positive Kempner index with the exact half. The Lean predicate expresses that equality through divisibility and minimality.",
+      "dependencies": "The local predicate uses only natural-number order, parity and factorial divisibility from Mathlib.",
+      "hypotheses": "The same positivity and evenness requirements apply to both uses of the local predicate in the target.",
+      "nonvacuity": "Six qualifies with Kempner index three, and ten qualifies with Kempner index five.",
+      "quantifiers": "The local predicate defines A073582 membership for any natural n that could serve as the tested integer or a smaller witness.",
+      "scope_and_credit": "The linked A073582 definition supplies this membership rule. Layman uses that sequence for the comparison in the opening comment.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first member six fails the smaller-member test. Every later member can use six as the smaller witness.",
+      "clause": "tail-equivalence",
+      "conclusion": "The equivalence asserts both inclusions between A196226 and the tail of A073582. The frozen proposition records the conjecture in the affirmative direction.",
+      "definitions": "The sequence sets are ordered by increasing term value. An A073582 term has a strictly smaller member precisely when it lies after the first term.",
+      "dependencies": "The equivalence relies on Mathlib natural-number order and the predicates spelled out in the same definition, with no imported result about these sequences.",
+      "hypotheses": "The witness k must satisfy the same A073582 predicate as m, including positivity, evenness and the factorial minimum.",
+      "nonvacuity": "Ten is in both collections and uses six as the smaller witness. The right side therefore represents a tail with terms.",
+      "quantifiers": "For every positive m the equivalence compares membership, and the right side existentially quantifies a smaller A073582 member k.",
+      "scope_and_credit": "The target is the A073582 comparison in John W. Layman’s 2011 comment. The same paragraph independently compares A161344 after omitting two terms.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "95707dc30029800b95536af67fe9d40d3ba96d51685491528047ca4ed7358ce9",
+  "repository": "lean4human/L4H-20261210-224913-94A0-A196226EqualsTheTailOfA073582",
+  "reviewer_operation": "site-review-iXJh5Fy9dm5n3PK78vFL5R84V5HbKvQZ7iz4HH8dSoY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The opening sentence in the frozen manuscript preserves the full A073582 comparison stated by Layman in the first Comments paragraph. The manuscript and the Lean target cover the entire positive domain, the exact divisor-sum remainder, the exact Kempner half with its positive factorial minimum, and the removal of the first term through a smaller member. Their equivalence states both inclusions. The other sequence comparison in the same sentence has its own entry in the queue.",
+  "source_digest": "b5fd67088cb9798f34bbba30980580a189175968bd83d8189779dbba8482930c",
+  "target_id": "proposition"
+}

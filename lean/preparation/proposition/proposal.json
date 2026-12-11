@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "\\forall m\\in\\mathbb{Z}_{>0}",
+      "id": "positive-integer-domain",
+      "lean_fragment": "∀ m : ℕ, 0 < m →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $\\sigma_1(m)=\\sum_{d\\mid m,\\ d>0}d$",
+      "id": "positive-divisor-sum",
+      "lean_fragment": "ArithmeticFunction.sigma 1 m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Membership in $A$ means that the least nonnegative remainder satisfies $\\sigma_1(m)\\bmod m=3+\\frac{m}{2}$.",
+      "id": "a196226-membership",
+      "lean_fragment": "2 ∣ m ∧ ArithmeticFunction.sigma 1 m % m = 3 + m / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $S(m)$ be the least positive integer $j$ such that $m\\mid j!$.",
+      "id": "kempner-positive-minimum",
+      "lean_fragment": "n ∣ Nat.factorial (n / 2) ∧\n      (∀ j : ℕ, 0 < j → j < n / 2 → ¬ (n ∣ Nat.factorial j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Membership in $B$ means $S(m)=\\frac{m}{2}$. The division by two in both equalities is exact, so every term is even.",
+      "id": "a073582-membership",
+      "lean_fragment": "let inA073582 : ℕ → Prop := fun n =>\n    0 < n ∧ 2 ∣ n ∧ n ∣ Nat.factorial (n / 2) ∧\n      (∀ j : ℕ, 0 < j → j < n / 2 → ¬ (n ∣ Nat.factorial j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $A$ and $B$ be the sets of terms of OEIS A196226 and A073582, respectively. Does A196226 equal A073582 with its first term omitted? Since both sequences list their terms in increasing order, the conjecture is\n$$\\forall m\\in\\mathbb{Z}_{>0},\\qquad \\bigl(m\\in A\\iff(m\\in B\\land \\exists k\\in B,\\ k<m)\\bigr).$$",
+      "id": "tail-equivalence",
+      "lean_fragment": "((2 ∣ m ∧ ArithmeticFunction.sigma 1 m % m = 3 + m / 2) ↔\n      (inA073582 m ∧ ∃ k : ℕ, k < m ∧ inA073582 k))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8bd59182fb36438bc231841a02b5d5a29fe04b55",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states the equivalence for each positive integer. It makes the exact halves explicit, expresses the Kempner condition by factorial divisibility and minimality, and represents omission of the first term by a strictly smaller member.",
+      "credit": "John W. Layman proposed the comparison in the first paragraph of the comments on his 2011 OEIS entry A196226. The linked entry A073582 supplies the Kempner condition. R. J. Mathar later listed additional A196226 terms, including 690.",
+      "motivation": "The conjecture asks whether a condition on the remainder of the sum of divisors selects exactly the numbers selected by a least factorial index condition after dropping the first term of the second sequence.",
+      "statement": "Let $A$ and $B$ be the sets of terms of OEIS A196226 and A073582, respectively. Does A196226 equal A073582 with its first term omitted? Since both sequences list their terms in increasing order, the conjecture is\n$$\\forall m\\in\\mathbb{Z}_{>0},\\qquad \\bigl(m\\in A\\iff(m\\in B\\land \\exists k\\in B,\\ k<m)\\bigr).$$",
+      "title": "Layman's OEIS A196226 conjecture on the tail of A073582"
+    },
+    "zh": {
+      "contribution": "Lean 对每个正整数陈述双向成员关系，用偶性保证取一半是精确的，用整除和最小性给出 Kempner 条件，并通过存在严格较小的成员刻画去首项。",
+      "credit": "John W. Layman 在他于 2011 年登记的 OEIS A196226 条目评论首段提出比较。所链接的 A073582 条目给出 Kempner 条件。R. J. Mathar 后来列出了包括 690 在内的 A196226 项。",
+      "motivation": "这个猜想比较两种选数规则。第一种考察正因数之和的余数，第二种考察能被该整数整除的阶乘的最小正整数指标，再去掉第二个数列的首项。",
+      "statement": "设 $A$ 和 $B$ 分别为 OEIS A196226 和 A073582 的项组成的集合。A196226 是否等于去掉首项后的 A073582？两个数列均按递增顺序列出各项，所以猜想可写为\n$$\\forall m\\in\\mathbb{Z}_{>0},\\qquad \\bigl(m\\in A\\iff(m\\in B\\land \\exists k\\in B,\\ k<m)\\bigr).$$",
+      "title": "莱曼关于 OEIS A196226 等于 A073582 去首项所得数列的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-224913-94A0-A196226EqualsTheTailOfA073582",
+  "review_scope": {
+    "boundary_cases": "The positivity guard excludes zero and the exact halves exclude odd members. Six is the first A073582 member and therefore has no smaller A073582 witness.",
+    "correspondence": {
+      "conclusion": "Each positive integer is in A196226 exactly when it belongs to A073582 and some smaller positive integer belongs to A073582.",
+      "correspondence": "The Lean equivalence expands A196226 with Mathlib sigma and remainder and expands A073582 through divisibility at half the integer and the failure of divisibility at every smaller positive index.",
+      "definitions": "The A196226 title defines its terms by the least nonnegative divisor-sum remainder. The A073582 link defines its terms through the Kempner function equaling half the integer.",
+      "hypotheses": "The integers tested are positive. Both membership tests force evenness through their exact halves. Every smaller factorial index considered in the Kempner minimum is positive.",
+      "reviewer": "site-review-iXJh5Fy9dm5n3PK78vFL5R84V5HbKvQZ7iz4HH8dSoY",
+      "scope": "This target covers the full A073582 comparison in the opening comment. The A161344 comparison and the subsequent divisor-power congruences are separate statements in the same entry.",
+      "source_statement": "The opening Comments paragraph of John W. Layman’s A196226 entry conjectures equality with the sequence obtained by omitting the first term of A073582."
+    },
+    "dependencies": "The file imports Mathlib for arithmetic functions and natural-number arithmetic. The sequence predicates are specified locally from the source definitions.",
+    "domains": "The tested integer and the two witness or comparison indices are natural numbers restricted to positive values where the manuscript requires positivity.",
+    "nonvacuity": "Ten meets both membership tests and has the smaller A073582 witness six. The condition therefore selects actual positive integers.",
+    "preparer": "site-publication-8bd59182fb36438bc231841a02b5d5a29fe04b55",
+    "reviewer": "site-review-iXJh5Fy9dm5n3PK78vFL5R84V5HbKvQZ7iz4HH8dSoY",
+    "source_sha256": "b5fd67088cb9798f34bbba30980580a189175968bd83d8189779dbba8482930c",
+    "target_digest": "35781b328fdc3f50e12f4b84bdf877c7d72556af7effb2752980825274507152"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "John W. Layman"
+    ],
+    "locator": "OEIS A196226, first paragraph of the Comments, in the sentence comparing the sequence with A073582.",
+    "path": "README.md",
+    "prior_credit": "John W. Layman proposed the sequence comparison. R. J. Mathar later listed additional terms of A196226, including 690.",
+    "revision": "8bd59182fb36438bc231841a02b5d5a29fe04b55",
+    "sha256": "b5fd67088cb9798f34bbba30980580a189175968bd83d8189779dbba8482930c"
+  },
+  "source_digest": "b5fd67088cb9798f34bbba30980580a189175968bd83d8189779dbba8482930c",
+  "sources": {
+    "README.md": {
+      "sha256": "b5fd67088cb9798f34bbba30980580a189175968bd83d8189779dbba8482930c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let inA073582 : ℕ → Prop := fun n =>\n    0 < n ∧ 2 ∣ n ∧ n ∣ Nat.factorial (n / 2) ∧\n      (∀ j : ℕ, 0 < j → j < n / 2 → ¬ (n ∣ Nat.factorial j))\n  ∀ m : ℕ, 0 < m →\n    ((2 ∣ m ∧ ArithmeticFunction.sigma 1 m % m = 3 + m / 2) ↔\n      (inA073582 m ∧ ∃ k : ℕ, k < m ∧ inA073582 k))\n",
+    "state": "preparing",
+    "target_digest": "35781b328fdc3f50e12f4b84bdf877c7d72556af7effb2752980825274507152"
+  },
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "猜想比较两个数列。一个由因数和的余数定义，另一个由给定整数所整除的最小阶乘定义。它问去掉 A073582 的首项以后，两种条件是否选出相同的项。"
         }
       },
+      "review": {
+        "boundary_cases": "The positivity guard excludes zero and the exact halves exclude odd members. Six is the first A073582 member and therefore has no smaller A073582 witness.",
+        "correspondence": {
+          "conclusion": "Each positive integer is in A196226 exactly when it belongs to A073582 and some smaller positive integer belongs to A073582.",
+          "correspondence": "The Lean equivalence expands A196226 with Mathlib sigma and remainder and expands A073582 through divisibility at half the integer and the failure of divisibility at every smaller positive index.",
+          "definitions": "The A196226 title defines its terms by the least nonnegative divisor-sum remainder. The A073582 link defines its terms through the Kempner function equaling half the integer.",
+          "hypotheses": "The integers tested are positive. Both membership tests force evenness through their exact halves. Every smaller factorial index considered in the Kempner minimum is positive.",
+          "reviewer": "site-review-iXJh5Fy9dm5n3PK78vFL5R84V5HbKvQZ7iz4HH8dSoY",
+          "scope": "This target covers the full A073582 comparison in the opening comment. The A161344 comparison and the subsequent divisor-power congruences are separate statements in the same entry.",
+          "source_statement": "The opening Comments paragraph of John W. Layman’s A196226 entry conjectures equality with the sequence obtained by omitting the first term of A073582."
+        },
+        "dependencies": "The file imports Mathlib for arithmetic functions and natural-number arithmetic. The sequence predicates are specified locally from the source definitions.",
+        "domains": "The tested integer and the two witness or comparison indices are natural numbers restricted to positive values where the manuscript requires positivity.",
+        "evidence": {
+          "audit_sha256": "b40a3e08bd594f6fc4e5f15e5e5adf6217e5adbcbb32af7a356e90a18d88825b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "95707dc30029800b95536af67fe9d40d3ba96d51685491528047ca4ed7358ce9"
+        },
+        "nonvacuity": "Ten meets both membership tests and has the smaller A073582 witness six. The condition therefore selects actual positive integers.",
+        "preparer": "site-publication-8bd59182fb36438bc231841a02b5d5a29fe04b55",
+        "reviewer": "site-review-iXJh5Fy9dm5n3PK78vFL5R84V5HbKvQZ7iz4HH8dSoY",
+        "source_sha256": "b5fd67088cb9798f34bbba30980580a189175968bd83d8189779dbba8482930c",
+        "target_digest": "35781b328fdc3f50e12f4b84bdf877c7d72556af7effb2752980825274507152"
+      },
       "source": {
         "authors": [
           "John W. Layman"
@@ -34,7 +58,7 @@
         "revision": "8bd59182fb36438bc231841a02b5d5a29fe04b55",
         "sha256": "b5fd67088cb9798f34bbba30980580a189175968bd83d8189779dbba8482930c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "35781b328fdc3f50e12f4b84bdf877c7d72556af7effb2752980825274507152"
     }
   }
